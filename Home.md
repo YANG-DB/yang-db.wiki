@@ -917,15 +917,15 @@ The Gremlin graph traversal machine can execute on a single machine or across a 
 ## System Components
 The project if a maven multi modules project 
 
- * **fuse-asg**:  Abstract syntax graph component that transforms logical query to a lower lever logical query
- * **fuse-core**: Core Components for doing stuff 
- * **fuse-domain**: Domain data entities and structures such as Query, ASG, Plan and so on...
- * * **fuse-domain-dragons**: Example of a property graph ontology
- * * **fuse-domain-knowledge**: Example of an RDF like graph ontology
+ * **yang-asg**:  Abstract syntax graph component that transforms logical query to a lower lever logical query
+ * **yang-core**: Core Components for doing stuff 
+ * **yang-domain**: Domain data entities and structures such as Query, ASG, Plan and so on...
+ * * **yang-domain-dragons**: Example of a property graph ontology
+ * * **yang-domain-knowledge**: Example of an RDF like graph ontology
 
- * **fuse-dv**: Data virtualization module 
- * **fuse-model**: Model entities for core components
- * **fuse-test**: Tests for general purpose utilities and use-cased
+ * **yang-dv**: Data virtualization module 
+ * **yang-model**: Model entities for core components
+ * **yang-test**: Tests for general purpose utilities and use-cased
 
 
 
