@@ -14,34 +14,30 @@ multi-QL endpoint  -  this will enable any type of graph based language (cypher,
 * OWL ontology translator - this will translate to  / from V1 ontology languege the OWL schema 
 * SPARQL query translator - this will translate to  V1 query language and enable query against the DB
 * JSONLD graph translation - this will translate JsonLD format to / from standard json query results
-
+***
 Adding GraphQL Internal Domain entities representation
 * All public domain entities & API will be translated into graphQL entities & mutations
-
+***
 Adding specific columns projections according to Cypher Query
 * Adding the projected columns according to the fields projected in the actual query
-
-
-
 ***
-
 ## Completed Features V0.5
 The Features just completed in the latest version:
-
- - Adding a profile ability to view cursors physical query against the actual E/S Database
+***
+Adding a profile ability to view cursors physical query against the actual E/S Database
 * Each Query Step is displayed with the tagged name it was assigned and shows the count of the elements (documents) fetched from the database along with the actual elasticsearch query that was called
-
-- Adding a Kibana operational dashboard to view yangDb realtime execution matrix
-
- - Adding GraphQL query support
+***
+Adding a Kibana operational dashboard to view yangDb realtime execution matrix
+Adding GraphQL query support
 * add GraphQL IDL schema translation into V1 Ontology
 * add GraphQL query translation into V1 query language
 * add input type where clause default support for every GraphQL entity
-
- - Inner Query support
+***
+Inner Query support
 * add depended inner query - the inner query results are the base of the outer query constraints
 * add $eval evaluator that will evaluate constraint values in place during query execution
 
+***
 
  - Fix: Fixed the findPath between two nodes so that any requeired constraint can be assigned to the relationship/s between the nodes
  - Fix: Fixed Cursor Type ForwardOnly to inspect cycles within the returning assignments
