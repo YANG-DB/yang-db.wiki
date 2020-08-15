@@ -20,7 +20,7 @@
 
 ***
 
-## Plannen Features V0.51
+## Plannen Features V0.51 - `Current Work In Progress`
 
 ***
 multi-QL endpoint  -  this will enable any type of graph based language (cypher, gremlin, V1, Sparql, graphQL) to run against yangDb and return the logical graph/assigbnments.
