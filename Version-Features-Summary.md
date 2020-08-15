@@ -1,3 +1,13 @@
+## Plannen Features V0.53
+* Add DDL (SQL schema) to V1 ontology conversion
+* Add DB inport table support data ingestion
+* Add physical DB schema creation based on V1 ontology (concrete entity to index mapping)
+* Add nested document physical schema structure support for yangDb concrete mapping with E/S
+* Add support for sniffer yangDb-client access to a yangDb cluster 
+* replace restAsure with gRPC support for better serialization and compression
+
+
+***
 ## Plannen Features V0.52
 * Adding facets & aggregation language support to V1 language - simplify query for none graph queries
 * Adding support for memoization of a query cursor data (projection) into non-volotile DB such as Redis or apache-Ignite
