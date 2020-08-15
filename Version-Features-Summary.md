@@ -3,6 +3,10 @@
 * Adding support for memoization of a query cursor data (projection) into non-volotile DB such as Redis or apache-Ignite
 * Adding support for structured cache of query cursor results (projection) into a structured index representing the actual logical hirarchy (tree-like graph projection) of the data - in order to enable E/S piped aggregations and facets queries
 
+***
+* Adding CSV to RDF support for data ingestion
+* Adding JSON to RDF support for data ingestion
+* Adding XML to RDF support for data ingestion
 
 ***
 
@@ -20,6 +24,14 @@ Adding GraphQL Internal Domain entities representation
 ***
 Adding specific columns projections according to Cypher Query
 * Adding the projected columns according to the fields projected in the actual query
+***
+
+Adding OpenSource Visual Query tools support & Usage examples:
+* GraphQL Query: https://github.com/graphql/graphiql
+* Ontology View: http://vowl.visualdataweb.org/webvowl.html
+* RDF Query Builder: https://leipert.github.io/vsb/evaluation/#/workspace
+* SPARQL Query Builder: http://labs.sparna.fr/sparnatural-demo-dbpedia/?lang=en
+
 ***
 ## Completed Features V0.5
 The Features just completed in the latest version:
