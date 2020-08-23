@@ -23,7 +23,7 @@ Examine the possibility to use GraphQL-LD: Linked Data Querying with GraphQL htt
 
 ***
 
-## Plannen Features V0.51 - `Current Work In Progress`
+## Plannen Features V0.51 - `Currently - Work In Progress`
 
 ***
 multi-QL endpoint  -  this will enable any type of graph based language (cypher, gremlin, V1, Sparql, graphQL) to run against yangDb and return the logical graph/assigbnments.
@@ -35,8 +35,11 @@ multi-QL endpoint  -  this will enable any type of graph based language (cypher,
 Adding GraphQL Internal Domain entities representation
 * All public domain entities & API will be translated into graphQL entities & mutations
 ***
-Adding specific columns projections according to Cypher Query
+Adding specific columns projections according to Query
 * Adding the projected columns according to the fields projected in the actual query
+***
+Adding parent type notion to V1 query (ETyped entity, Relation type)
+* Adding the parent type will produce and enable inference of properties from parents
 ***
 
 Adding OpenSource Visual Query tools support & Usage examples:
