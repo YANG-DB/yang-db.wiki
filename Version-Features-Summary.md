@@ -40,6 +40,7 @@ Adding specific columns projections according to Query
 * Adding the projected columns according to the fields projected in the actual query
 ***
 Adding parent type notion to V1 query (ETyped entity, Relation type)
+* Add explicit physical E/S schema mapping (GraphLayoutProviderFactory) for a single index support - relations are mapped into same index
 * Adding the parent type will produce and enable inference of properties from parents
 ***
 
