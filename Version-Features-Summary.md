@@ -16,7 +16,9 @@ Examine the possibility to use GraphQL-LD: Linked Data Querying with GraphQL htt
 * Adding facets & aggregation language support to V1 language - simplify query for none graph queries
 * Adding support for memoization of a query cursor data (projection) into non-volotile DB such as Redis or apache-Ignite
 * Adding support for structured cache of query cursor results (projection) into a structured index representing the actual logical hirarchy (tree-like graph projection) of the data - in order to enable E/S piped aggregations and facets queries
-
+***
+Adding concrete implementation for specific columns projections according to Query
+* Implementing the projected columns according to the fields projected in the actual query
 ***
 * Adding CSV to RDF support for data ingestion
 * Adding JSON to RDF support for data ingestion
@@ -42,6 +44,8 @@ Adding specific columns projections according to Query
 Adding parent type notion to V1 query (ETyped entity, Relation type)
 * Add explicit physical E/S schema mapping (GraphLayoutProviderFactory) for a single index support - relations are mapped into same index
 * Adding the parent type will produce and enable inference of properties from parents
+***
+Adding Cyber assembly resource with sample cyber ontology and index support
 ***
 
 Adding OpenSource Visual Query tools support & Usage examples:
