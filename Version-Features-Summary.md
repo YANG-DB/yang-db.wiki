@@ -14,7 +14,7 @@ Examine the possibility to use GraphQL-LD: Linked Data Querying with GraphQL htt
 ## Plannen Features V0.52
 * Add Temporal Event Processing Predicates such as: EVERY, FOLLOWED_BY, WITHIN to support time based patterns operators
 * Adding facets & aggregation language support to V1 language - simplify query for none graph queries
-* Adding support for memoization of a query cursor data (projection) into non-volotile DB such as Redis or apache-Ignite
+* Adding support for materializaiton (persist) of a query cursor data (projection) into non-volotile DB such as Redis or apache-Ignite or Elastic temp Index
 * Adding support for structured cache of query cursor results (projection) into a structured index representing the actual logical hirarchy (tree-like graph projection) of the data - in order to enable E/S piped aggregations and facets queries
 ***
 Adding concrete implementation for specific columns projections according to Query
