@@ -25,6 +25,11 @@ Adding concrete implementation for specific columns projections according to Que
 * Adding XML to RDF support for data ingestion
 
 ***
+Enable multi sources federated query against external schemas / API
+* Create the federated metadata catalog  
+* Create API for pluging an external query-able resource 
+* Integrate Open Street Map Query API (https://wiki.openstreetmap.org/wiki/Overpass_API/Overpass_QL)
+
 
 ## Plannen Features V0.51 - `Currently - Work In Progress`
 
