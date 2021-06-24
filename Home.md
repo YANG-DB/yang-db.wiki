@@ -12,7 +12,7 @@ It is based on elasticsearch as the physical graph storage layer and the tinkerp
 
 ## Don't miss the Tutorials
 
-* Installaiton tutorial:
+* Installation tutorial:
 https://github.com/YANG-DB/yang-db/blob/develop/docs/tutorial/sample/dragons/installation.md
 
 * Schema creation tutorial:
