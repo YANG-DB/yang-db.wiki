@@ -6,7 +6,7 @@ It is based on elasticsearch as the physical graph storage layer and the tinkerp
 
 ## Features
  * Versatile Engine API including query cursor and paging
- * Pattern based graph query language [V1](https://github.com/LiorKogan/V1)
+ * Pattern based graph query language [Cypher] (https://opencypher.org/)
  * Cost based optimizer to enable fast and efficient graph search
  * Customized graph schema definition and enforcement
 
@@ -31,7 +31,7 @@ https://github.com/YANG-DB/yang-db/blob/develop/docs/tutorial/sample/dragons/pro
 
 ## Graph Query Process break down
 
-The Process of transforming the V1 into the physical layer traversal and execution of the query is composed of the several phases, each has a distinct purpose
+The Process of transforming the Cypher into the physical layer traversal and execution of the query is composed of the several phases, each has a distinct purpose
 
  * ASG – Abstract Syntax Graph (also known as Abstract Syntax Tree )
  * EPB – (Logical) Execution Plan Builder
@@ -42,15 +42,15 @@ The Process of transforming the V1 into the physical layer traversal and executi
 ### Graph DB Query Language
 -------------
 
-We are using a proprietary Graph traversal language called [V1](http://v1.ms/)
+We are using a proprietary intermediate Graph traversal language 
 
 This is a logical high-level (property) graph query language which has an emphasize on query patterns, and visual attributes.
 
->“V1 is a declarative visual query language for schema-based property graphs.
+>“It is a declarative visual query language for schema-based property graphs.
 
-> V1 supports property graphs with mixed  (both directed and undirected) edges and half-edges, with enumerated, multivalued and composite properties, and with empty property values.
+> It supports property graphs with mixed  (both directed and undirected) edges and half-edges, with enumerated, multivalued and composite properties, and with empty property values.
 
-> V1 supports temporal data types, operators, and functions, and can be extended to support additional data types, operators, and functions (one spatiotemporal model is presented)…”
+> It supports temporal data types, operators, and functions, and can be extended to support additional data types, operators, and functions (one spatiotemporal model is presented)…”
 
 ![](https://raw.githubusercontent.com/LiorKogan/V1/master/Pictures/Q190-2.png)
 
@@ -83,7 +83,7 @@ A filter on entities or relationships which refer to non-concrete entities.
 
 
 ### Data Types, Operators, and Functions
-V1 supports the following primitive data types:
+Our internal language supports the following primitive data types:
 
 * Integer types
 * Real types (floating-point)
@@ -99,7 +99,7 @@ V1 supports the following primitive data types:
 
 ![](https://raw.githubusercontent.com/LiorKogan/V1/master/Pictures/Q003-2.png)
 
-### V1 Vocabulary:
+### Vocabulary:
 _Start_ – The query start node
 
 ####Entities
@@ -176,7 +176,7 @@ Additional simple string representation:
 ```javascript
     Start [0]: EConcrete [1]: Rel [2]: ETyped [3]
 ```
-Each v1 query has a name and a (linked) list of elements which are labeled with :
+Each query has a name and a (linked) list of elements which are labeled with :
 * eNum - sequence number
 * eTag – a named tag used for results labeling
 
@@ -244,7 +244,7 @@ Quantifiers sub-elements appear in the curly brackets.
  
 ##ASG - Abstract Syntax Graph
 
-In the process of receiving the V1 graph query we want to apply a set of predefined simple strategies that would transform the logical query to a lower lever logical query.
+In the process of receiving the graph query we want to apply a set of predefined simple strategies that would transform the logical query to a lower lever logical query.
 
 Performing:
 * Query Validation
@@ -560,7 +560,7 @@ Example:
 }
 ```
 ##Filter selectivity – 
-A filter condition is a predicate expression specified in the predicate clause (property constraint) of a V1 query.
+A filter condition is a predicate expression specified in the predicate clause (property constraint) of a query.
 
 A predicate can be a compound logical expression with logical AND, OR, NOT operators combining multiple single conditions.
 
