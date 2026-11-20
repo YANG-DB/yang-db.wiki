@@ -31,6 +31,9 @@ Swagger UI: http://localhost:8888/swagger#. Details are in the [project README](
 
 ## Don't miss the Tutorials
 
+**Start here: [the Dragons tutorial](https://github.com/YANG-DB/yang-db/tree/main/docs/tutorial/sample/dragons)**,
+which goes from Docker setup to running graph queries, step by step. The individual pages:
+
 * Installation (Docker): https://github.com/YANG-DB/yang-db/blob/main/docker/README.md
 * Schema creation tutorial: https://github.com/YANG-DB/yang-db/blob/main/docs/tutorial/sample/dragons/create-ontology.md
 * Data loading tutorial: https://github.com/YANG-DB/yang-db/blob/main/docs/tutorial/sample/dragons/load-data.md
