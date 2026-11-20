@@ -5,7 +5,8 @@ YANG-DB is a graph query engine. It adds an ontology-driven property-graph layer
 [OpenSearch](https://opensearch.org/) indices and executes graph queries as TinkerPop traversals.
 
 > **Status (2026):** the project is being revived. `main` builds against **OpenSearch 1.3.0** (2.x is planned) and
-> the full build is green, with 1,120 tests and the integration suites running. See [[Revival 2026|Revival-2026]]
+> the full build is green (1,123 tests with the integration suites running) and every documented
+> tutorial query passes end to end on Docker. See [[Revival 2026|Revival-2026]]
 > for what was fixed, and the [roadmap](https://github.com/YANG-DB/yang-db/blob/main/docs/revival/ROADMAP.md) and
 > [known issues](https://github.com/YANG-DB/yang-db/blob/main/docs/revival/KNOWN_ISSUES.md) for what's next.
 

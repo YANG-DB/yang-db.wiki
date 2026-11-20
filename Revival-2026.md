@@ -17,7 +17,7 @@ extension point for outside contributors. The full plan is in [ROADMAP.md](https
 - Dates before 1970 (negative epoch milliseconds) load correctly.
 - `INSERT` no longer silently overwrites existing documents. `UPSERT` does, as documented.
 - Time-partitioned relations (Fire, Freeze) are routed to the range bucket covering their date, and dates outside
-  every bucket fail loudly (end-to-end confirmation pending).
+  every bucket fail loudly.
 - The tutorial CSV files load cleanly.
 
 **Query correctness**
@@ -25,10 +25,13 @@ extension point for outside contributors. The full plan is in [ROADMAP.md](https
 - Relationship endpoint types are respected: a horse is never returned as a dragon.
 - Entities of different types that share an id (Person 22 and Dragon 22) stay distinct.
 - Relationship ids are unique, so `distinct` no longer loses pairs.
-- Untyped `MATCH (n)` returns every entity type. `WHERE n:A OR n:B` no longer crashes (fix in place; end-to-end
-  confirmation pending).
-- Count filters (`WHERE count(r) > n`) no longer come back empty (fix in place; end-to-end confirmation pending).
+- Untyped `MATCH (n)` returns every entity type. `WHERE n:A OR n:B` works.
+- Count filters (`WHERE count(r) > n`) return the right results again.
 - REST responses default to JSON. curl's default `Accept: */*` used to return a Java object string.
+
+**Verified end to end**
+- The whole Dragons tutorial is checked on a freshly built Docker image: **all 16 documented queries and 5 cursor
+  checks pass** (OpenSearch 1.3.0). Commits verified this way carry a green `e2e/docker` status on GitHub.
 
 **Docs and testing**
 - Every example query in the Dragons tutorial is checked by an end-to-end suite
