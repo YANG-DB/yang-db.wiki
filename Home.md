@@ -1,31 +1,41 @@
 ![](https://bytebucket.org/ravatar/%7Bfebcdb99-dbb1-4750-aeb9-f09a1be94b10%7D?ts=2032751)
 
-# YANG-DB 
-YANG-DB is a graph query engine.
-It is based on elasticsearch as the physical graph storage layer and the tinkerpop graph traversing framework.
+# YANG-DB
+YANG-DB is a graph query engine. It adds an ontology-driven property-graph layer on top of
+[OpenSearch](https://opensearch.org/) indices and executes graph queries as TinkerPop traversals.
+
+> **Status (2026):** the project is being revived. `main` builds against **OpenSearch 1.3.0** (2.x is planned) and
+> the full build is green, with 1,120 tests and the integration suites running. See [[Revival 2026|Revival-2026]]
+> for what was fixed, and the [roadmap](https://github.com/YANG-DB/yang-db/blob/main/docs/revival/ROADMAP.md) and
+> [known issues](https://github.com/YANG-DB/yang-db/blob/main/docs/revival/KNOWN_ISSUES.md) for what's next.
 
 ## Features
- * Versatile Engine API including query cursor and paging
- * Pattern based graph query language [Cypher] (https://opencypher.org/)
- * Cost based optimizer to enable fast and efficient graph search
- * Customized graph schema definition and enforcement
+ * Versatile Engine API, including query cursors and paging
+ * Pattern-based graph query language [Cypher](https://opencypher.org/), plus GraphQL, SPARQL and the native V1
+   language
+ * Cost-based optimizer for fast and efficient graph search
+ * Custom graph schema (ontology) definition and enforcement, mapped onto existing or generated indices, including
+   time-partitioned ones
+
+## Quickstart (Docker)
+Requires Docker with `docker compose`, JDK 11, Maven 3.6+ and Python 3.
+```bash
+git clone https://github.com/YANG-DB/yang-db.git && cd yang-db/docker
+./buildDocker.sh Dragons
+docker compose -f docker-compose-os.yml up -d          # OpenSearch 1.3.0 + Dashboards + YANG-DB
+python3 e2e/doc_queries.py --load --reset              # load the Dragons tutorial data, check every doc query
+```
+Swagger UI: http://localhost:8888/swagger#. Details are in the [project README](https://github.com/YANG-DB/yang-db/blob/main/PROJECT.md) and
+[docker/README.md](https://github.com/YANG-DB/yang-db/blob/main/docker/README.md).
 
 ## Don't miss the Tutorials
 
-* Installation tutorial:
-https://github.com/YANG-DB/yang-db/blob/develop/docs/tutorial/sample/dragons/installation.md
-
-* Schema creation tutorial:
-https://github.com/YANG-DB/yang-db/blob/develop/docs/tutorial/sample/dragons/create-ontology.md
-
-* Data Loading tutorial:
-https://github.com/YANG-DB/yang-db/blob/develop/docs/tutorial/sample/dragons/load-data.md
-
-* Query the Graph tutorial:
-https://github.com/YANG-DB/yang-db/blob/develop/docs/tutorial/sample/dragons/query-the-data.md
-
-* Projection materialization & count tutorial:
-https://github.com/YANG-DB/yang-db/blob/develop/docs/tutorial/sample/dragons/projection-and-count.md
+* Installation (Docker): https://github.com/YANG-DB/yang-db/blob/main/docker/README.md
+* Schema creation tutorial: https://github.com/YANG-DB/yang-db/blob/main/docs/tutorial/sample/dragons/create-ontology.md
+* Data loading tutorial: https://github.com/YANG-DB/yang-db/blob/main/docs/tutorial/sample/dragons/load-data.md
+* Query the graph tutorial: https://github.com/YANG-DB/yang-db/blob/main/docs/tutorial/sample/dragons/query-the-data.md
+* Projection materialization & count tutorial: https://github.com/YANG-DB/yang-db/blob/main/docs/tutorial/sample/dragons/projection-and-count.md
+* More example queries: https://github.com/YANG-DB/yang-db/blob/main/docs/tutorial/sample/dragons/queries/Queries.md
 
 ***
 
@@ -449,7 +459,7 @@ The process of collecting statistical information about elements of the graph �
 In a non-native graph DB that its storage mechanism is based on a document store.
 The graph elements – both node & edges are stored in a document. we need to calculate the histogram (distribution) for every property in the graph.
 
-In a document store like elasticsearch there is an additional level of abstraction for the document location and partitioning:
+In a document store like OpenSearch (originally Elasticsearch) there is an additional level of abstraction for the document location and partitioning:
 
 * Indices – indicate the “table” (index) that holds all the “records” of a given type
 
