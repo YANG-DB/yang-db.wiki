@@ -28,10 +28,13 @@ OpenSearch 1.3; fixes go to the `release/0.8.x` branch.
 * CI: the full build and the Docker end-to-end suite run on every pull request
 
 ## Next (on `main`, not released yet)
-* **Bug-fix round 2**: every open known issue fixed: API routes (`/v1/run`, `sparql` as a language name), the id
+* **Bug-fix round 2** (merged): every open known issue fixed: API routes (`/v1/run`, `sparql` as a language name), the id
   generator, load failures reported as HTTP 400, single-index mappings, count filters with two conditions, GraphQL
   multi-target relationships (`Own` returns dragons and horses), and a test suite that could wipe a running
   OpenSearch. See [KNOWN_ISSUES](https://github.com/YANG-DB/yang-db/blob/main/docs/revival/KNOWN_ISSUES.md)
+* **Point in Time per cursor**: every search of a query, on every page, reads one snapshot of the index (PIT with
+  `search_after`, instead of a scroll per search). Works on 2.19 and carries over to OpenSearch 3.x unchanged
+  ([plan](https://github.com/YANG-DB/yang-db/blob/main/docs/revival/OPENSEARCH_MIGRATION.md#10-next-consistent-query-snapshots-with-point-in-time-planned))
 * **Phase 6**: OpenSearch 3.x on JDK 21 ([roadmap](https://github.com/YANG-DB/yang-db/blob/main/docs/revival/ROADMAP.md))
 
 How the engine works inside: [the architecture tutorial](https://github.com/YANG-DB/yang-db/blob/main/docs/tutorial/architecture/README.md).
