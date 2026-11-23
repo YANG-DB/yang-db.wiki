@@ -4,11 +4,33 @@
 YANG-DB is a graph query engine. It adds an ontology-driven property-graph layer on top of
 [OpenSearch](https://opensearch.org/) indices and executes graph queries as TinkerPop traversals.
 
-> **Status (2026):** the project is being revived. `main` builds against **OpenSearch 1.3.0** (2.x is planned) and
-> the full build is green (1,123 tests with the integration suites running) and every documented
-> tutorial query passes end to end on Docker. See [[Revival 2026|Revival-2026]]
-> for what was fixed, and the [roadmap](https://github.com/YANG-DB/yang-db/blob/main/docs/revival/ROADMAP.md) and
+> **Status (November 2026):** the project is revived and runs on **OpenSearch 2.19.7**. The latest release is
+> **[0.9.0](https://github.com/YANG-DB/yang-db/releases/tag/v0.9.0)**. The full build is green (1,249 tests with the
+> integration suites running), and every documented tutorial and playground query passes end to end on Docker, on
+> every pull request. See [[Revival 2026|Revival-2026]] for what changed, and the
+> [roadmap](https://github.com/YANG-DB/yang-db/blob/main/docs/revival/ROADMAP.md) and
 > [known issues](https://github.com/YANG-DB/yang-db/blob/main/docs/revival/KNOWN_ISSUES.md) for what's next.
+
+## Releases
+| Release | OpenSearch | Branch | |
+|---|---|---|---|
+| [**0.9.0**](https://github.com/YANG-DB/yang-db/releases/tag/v0.9.0) (latest) | 2.19.7 | `release/0.9.x` | connects over REST (HTTP, port 9200) |
+| [0.8.0](https://github.com/YANG-DB/yang-db/releases/tag/v0.8.0) | 1.3.0 | `release/0.8.x` | last release on OpenSearch 1.3; connects over the transport port 9300 |
+
+Each release has a ready-built distribution attached (`yangdb-<version>-distribution.tar.gz`, with a SHA-256 file).
+To move from 0.8 to 0.9, follow *Upgrading from 0.8.x* in the
+[0.9.0 release notes](https://github.com/YANG-DB/yang-db/blob/main/docs/releases/v0.9.0.md). That in-place upgrade
+(OpenSearch 1.3 → 2.19 on the same data) was rehearsed with the tutorial data: every query returned the same results.
+
+### Connecting to OpenSearch (0.9 and later)
+YANG-DB talks to OpenSearch over its REST API. In `application.conf`:
+```
+opensearch.hosts = [ "localhost" ]      # host, host:port or http(s)://host:port
+opensearch.http.port = 9200
+opensearch.cluster_name = Dragons
+```
+Configurations written for 0.8 that only set `opensearch.port = 9300` keep working: the port maps to 9200
+(port − 100), and a deprecation warning is logged once.
 
 ## Features
  * Versatile Engine API, including query cursors and paging
@@ -23,10 +45,11 @@ Requires Docker with `docker compose`, JDK 11, Maven 3.6+ and Python 3.
 ```bash
 git clone https://github.com/YANG-DB/yang-db.git && cd yang-db/docker
 ./buildDocker.sh Dragons
-docker compose -f docker-compose-os.yml up -d          # OpenSearch 1.3.0 + Dashboards + YANG-DB
+docker compose -f docker-compose-os.yml up -d          # OpenSearch 2.19.7 + Dashboards + YANG-DB
 python3 e2e/doc_queries.py --load --reset              # load the Dragons tutorial data, check every doc query
 ```
-Swagger UI: http://localhost:8888/swagger#. Details are in the [project README](https://github.com/YANG-DB/yang-db/blob/main/PROJECT.md) and
+Swagger UI: http://localhost:8888/swagger#. The Dragons playground, with every tutorial query ready to run:
+http://localhost:8888/dragons/swagger. Details are in the [project README](https://github.com/YANG-DB/yang-db/blob/main/PROJECT.md) and
 [docker/README.md](https://github.com/YANG-DB/yang-db/blob/main/docker/README.md).
 
 ## Don't miss the Tutorials
@@ -469,7 +492,7 @@ In a document store like OpenSearch (originally Elasticsearch) there is an addit
 
 * Shard – The table’s (index) “partition” factor that partitions the data according to some column (mostly time based)
 
-* Mappings – mappings is Elasticsearch’s schema index structure, we use it to label the graph elements with a distinct type (each type can have named properties).
+* Mappings – the index's schema: the named properties of the graph elements stored in it. (OpenSearch 2.x has no mapping *types*, so the element type is a field in the document.)
 
 ###Types of statistical estimators:
 
