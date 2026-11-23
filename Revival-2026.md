@@ -74,6 +74,10 @@ The release notes are in [docs/releases](https://github.com/YANG-DB/yang-db/tree
   passing. ([docker/e2e](https://github.com/YANG-DB/yang-db/blob/main/docker/e2e/README.md))
 - CodeQL security scanning runs after merges to `main` and weekly.
 
+### Documentation
+- **[Architecture tutorial](https://github.com/YANG-DB/yang-db/blob/main/docs/tutorial/architecture/README.md)**: every module explained, and one query followed from text to results
+  through every translation, with the real output of each stage.
+
 ## Cypher support notes
 - Node label union `(n:A|B)` is not supported by the openCypher 9 grammar. Use `MATCH (n) WHERE n:A OR n:B`.
 - Cyclic patterns, which close a loop back to an already-matched node, are rejected with an explicit error.

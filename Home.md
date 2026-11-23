@@ -64,9 +64,17 @@ which goes from Docker setup to running graph queries, step by step. The individ
 * Projection materialization & count tutorial: https://github.com/YANG-DB/yang-db/blob/main/docs/tutorial/sample/dragons/projection-and-count.md
 * More example queries: https://github.com/YANG-DB/yang-db/blob/main/docs/tutorial/sample/dragons/queries/Queries.md
 
+**How it works inside: [the architecture tutorial](https://github.com/YANG-DB/yang-db/blob/main/docs/tutorial/architecture/README.md)**, for developers:
+* [The modules](https://github.com/YANG-DB/yang-db/blob/main/docs/tutorial/architecture/modules.md): what every module does, its key classes, and how they depend on each other
+* [The life of a query](https://github.com/YANG-DB/yang-db/blob/main/docs/tutorial/architecture/query-lifecycle.md): one Cypher query followed from text to results, through every
+  translation (ASG, plan, Gremlin traversal, OpenSearch requests), with the real output of each stage
+
 ***
 
 ## Graph Query Process break down
+
+> The [life of a query](https://github.com/YANG-DB/yang-db/blob/main/docs/tutorial/architecture/query-lifecycle.md) page walks through these phases with a real query, the actual
+> output of each one, and the classes that implement it.
 
 The Process of transforming the Cypher into the physical layer traversal and execution of the query is composed of the several phases, each has a distinct purpose
 
@@ -969,18 +977,18 @@ The Gremlin graph traversal machine can execute on a single machine or across a 
 
 
 ## System Components
-The project if a maven multi modules project 
+The project is a Maven multi-module build. The main modules:
 
- * **yang-asg**:  Abstract syntax graph component that transforms logical query to a lower lever logical query
- * **yang-core**: Core Components for doing stuff 
- * **yang-domain**: Domain data entities and structures such as Query, ASG, Plan and so on...
- * * **yang-domain-dragons**: Example of a property graph ontology
- * * **yang-domain-knowledge**: Example of an RDF like graph ontology
+ * **fuse-model**: the shared data model: ontology, index provider, V1 query, ASG, plans, results
+ * **fuse-core**: contracts and the query lifecycle, ontology providers, schema importers
+ * **fuse-asg**: Cypher and SPARQL → ASG, ASG rewrite and validation
+ * **fuse-dv**: the OpenSearch data view: planner (`epb`), plan → traversal (`gta`), execution (`unipop`, `core`), statistics (`stat`)
+ * **unipop-core**: the TinkerPop graph that runs traversal steps as searches
+ * **fuse-opensearch-client**: the REST bridge to OpenSearch 2.x
+ * **fuse-extension-api** and **extensions/graphql**: the plugin contract, and GraphQL as a plugin
+ * **fuse-service**: the REST server
+ * **examples/dragons**, **distribution**: the Dragons sample domain, and the packaged server
 
- * **yang-dv**: Data virtualization module 
- * **yang-model**: Model entities for core components
- * **yang-test**: Tests for general purpose utilities and use-cased
-
-
+Each one is explained, with its key classes, in [the modules](https://github.com/YANG-DB/yang-db/blob/main/docs/tutorial/architecture/modules.md).
 
 Have fun!
