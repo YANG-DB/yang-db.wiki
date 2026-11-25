@@ -19,6 +19,9 @@ YANG-DB is a graph query engine. It adds an ontology-driven property-graph layer
 | [0.8.0](https://github.com/YANG-DB/yang-db/releases/tag/v0.8.0) | 1.3.0 | `release/0.8.x` | last release on OpenSearch 1.3; connects over the transport port 9300 |
 
 Each release has a ready-built distribution attached (`yangdb-<version>-distribution.tar.gz`, with a SHA-256 file).
+From 0.9.1 on, each release is also a Docker image, `ghcr.io/yang-db/yang.db:<version>` (amd64 and arm64; `latest`
+is the latest release). Run it next to OpenSearch without building anything:
+`cd docker && YANGDB_IMAGE=ghcr.io/yang-db/yang.db YANGDB_TAG=0.9.1 docker compose -f docker-compose-os.yml up -d`.
 To move from 0.8 to 0.9, follow *Upgrading from 0.8.x* in the
 [0.9.0 release notes](https://github.com/YANG-DB/yang-db/blob/main/docs/releases/v0.9.0.md). That in-place upgrade
 (OpenSearch 1.3 → 2.19 on the same data) was rehearsed with the tutorial data: every query returned the same results.
