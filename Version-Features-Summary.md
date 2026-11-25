@@ -3,7 +3,16 @@
 Releases and their downloads: [GitHub releases](https://github.com/YANG-DB/yang-db/releases). Full release notes are in
 [docs/releases](https://github.com/YANG-DB/yang-db/tree/main/docs/releases).
 
-## 0.9.0: OpenSearch 2.19 (November 2026, latest)
+## 0.9.1: bug fixes (November 2026, latest)
+[Release](https://github.com/YANG-DB/yang-db/releases/tag/v0.9.1) · [notes](https://github.com/YANG-DB/yang-db/blob/v0.9.1/docs/releases/v0.9.1.md). Same OpenSearch (2.19.7); replace the engine, no reindex.
+* Every open known issue fixed, each with a test: count filters with two conditions, relationship-property and
+  enum-range queries, a state leak between queries, the id generator, load failures reported as HTTP 400, single-index
+  mappings, and API routes (`/v1/run`, `sparql` as a language name, `/cypher` without a `type`)
+* GraphQL: a relationship with several target types returns all of them (`Own` returns dragons and horses)
+* Removed routes that never worked (`elastic/view`, the Dragons clause routes)
+* A test suite no longer wipes an OpenSearch already running on the test port
+
+## 0.9.0: OpenSearch 2.19 (November 2026)
 [Release](https://github.com/YANG-DB/yang-db/releases/tag/v0.9.0) · [notes](https://github.com/YANG-DB/yang-db/blob/main/docs/releases/v0.9.0.md)
 * Runs on **OpenSearch 2.19.7** (Lucene 9.12); the Docker setup uses the official 2.19.7 images
 * Connects to OpenSearch over the **REST API** (HTTP, port 9200, `opensearch.http.port`). The `fuse-opensearch-client`
@@ -27,15 +36,14 @@ OpenSearch 1.3; fixes go to the `release/0.8.x` branch.
   is now such an extension
 * CI: the full build and the Docker end-to-end suite run on every pull request
 
-## Next (on `main`, not released yet)
-* **Bug-fix round 2** (merged): every open known issue fixed: API routes (`/v1/run`, `sparql` as a language name), the id
-  generator, load failures reported as HTTP 400, single-index mappings, count filters with two conditions, GraphQL
-  multi-target relationships (`Own` returns dragons and horses), and a test suite that could wipe a running
-  OpenSearch. See [KNOWN_ISSUES](https://github.com/YANG-DB/yang-db/blob/main/docs/revival/KNOWN_ISSUES.md)
+## Next (planned)
 * **Point in Time per cursor**: every search of a query, on every page, reads one snapshot of the index (PIT with
   `search_after`, instead of a scroll per search). Works on 2.19 and carries over to OpenSearch 3.x unchanged
   ([plan](https://github.com/YANG-DB/yang-db/blob/main/docs/revival/OPENSEARCH_MIGRATION.md#10-next-consistent-query-snapshots-with-point-in-time-planned))
 * **Phase 6**: OpenSearch 3.x on JDK 21 ([roadmap](https://github.com/YANG-DB/yang-db/blob/main/docs/revival/ROADMAP.md))
+* **Phase 7, speed and efficiency**: a benchmark first, then fewer and smaller requests to OpenSearch (only the
+  needed fields, `msearch` per step, concurrent `OR` branches, statistics-based planning)
+  ([roadmap](https://github.com/YANG-DB/yang-db/blob/main/docs/revival/ROADMAP.md#phase-7--speed-and-efficiency))
 
 How the engine works inside: [the architecture tutorial](https://github.com/YANG-DB/yang-db/blob/main/docs/tutorial/architecture/README.md).
 
