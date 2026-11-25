@@ -65,6 +65,9 @@ which goes from Docker setup to running graph queries, step by step. The individ
 * Projection materialization & count tutorial: https://github.com/YANG-DB/yang-db/blob/main/docs/tutorial/sample/dragons/projection-and-count.md
 * More example queries: https://github.com/YANG-DB/yang-db/blob/main/docs/tutorial/sample/dragons/queries/Queries.md
 
+**How fast it is: [[Benchmark]]**: latency and OpenSearch work per documented query, compared across releases and
+OpenSearch versions ([full results](https://github.com/YANG-DB/yang-db/blob/main/docs/benchmark.md)).
+
 **How it works inside: [the architecture tutorial](https://github.com/YANG-DB/yang-db/blob/main/docs/tutorial/architecture/README.md)**, for developers:
 * [The modules](https://github.com/YANG-DB/yang-db/blob/main/docs/tutorial/architecture/modules.md): what every module does, its key classes, and how they depend on each other
 * [The life of a query](https://github.com/YANG-DB/yang-db/blob/main/docs/tutorial/architecture/query-lifecycle.md): one Cypher query followed from text to results, through every

@@ -11,6 +11,7 @@ Releases and their downloads: [GitHub releases](https://github.com/YANG-DB/yang-
 * GraphQL: a relationship with several target types returns all of them (`Own` returns dragons and horses)
 * Removed routes that never worked (`elastic/view`, the Dragons clause routes)
 * A test suite no longer wipes an OpenSearch already running on the test port
+* Performance: the same as 0.9.0 and as 0.8.0 on OpenSearch 1.3 ([[Benchmark]])
 
 ## 0.9.0: OpenSearch 2.19 (November 2026)
 [Release](https://github.com/YANG-DB/yang-db/releases/tag/v0.9.0) · [notes](https://github.com/YANG-DB/yang-db/blob/main/docs/releases/v0.9.0.md)
@@ -41,7 +42,7 @@ OpenSearch 1.3; fixes go to the `release/0.8.x` branch.
   `search_after`, instead of a scroll per search). Works on 2.19 and carries over to OpenSearch 3.x unchanged
   ([plan](https://github.com/YANG-DB/yang-db/blob/main/docs/revival/OPENSEARCH_MIGRATION.md#10-next-consistent-query-snapshots-with-point-in-time-planned))
 * **Phase 6**: OpenSearch 3.x on JDK 21 ([roadmap](https://github.com/YANG-DB/yang-db/blob/main/docs/revival/ROADMAP.md))
-* **Phase 7, speed and efficiency**: a benchmark first, then fewer and smaller requests to OpenSearch (only the
+* **Phase 7, speed and efficiency**: the [[Benchmark]] is done (7.1); next, fewer and smaller requests to OpenSearch (only the
   needed fields, `msearch` per step, concurrent `OR` branches, statistics-based planning)
   ([roadmap](https://github.com/YANG-DB/yang-db/blob/main/docs/revival/ROADMAP.md#phase-7--speed-and-efficiency))
 
