@@ -3,7 +3,20 @@
 Releases and their downloads: [GitHub releases](https://github.com/YANG-DB/yang-db/releases). Full release notes are in
 [docs/releases](https://github.com/YANG-DB/yang-db/tree/main/docs/releases).
 
-## 0.9.1: bug fixes (November 2026, latest)
+## 0.10.0: faster, consistent cursors, V1 spec (November 2026, latest)
+[Release](https://github.com/YANG-DB/yang-db/releases/tag/v0.10.0) · [notes](https://github.com/YANG-DB/yang-db/blob/v0.10.0/docs/releases/v0.10.0.md) · image `ghcr.io/yang-db/yang.db:0.10.0`. Same OpenSearch (2.19.7); replace the
+engine, no reindex.
+* **Faster**: against 0.9.1 at 10× the tutorial data, OpenSearch operations −61% and latency −12%, the same rows
+  ([[Benchmark]]): plain searches before scrolls, growing bulks, less engine CPU per row
+* **Consistent cursors (opt-in)**: `opensearch.paging.mode = pit` or `"consistent": true` on a cursor reads one Point
+  in Time snapshot for the whole query; the default stays `scroll`
+* **V1 as a specification**: JSON Schema (`GET /fuse/query/v1/schema`), rules page, text form (`POST /fuse/query/v1/print`)
+* **Fixes**: V1 OR on one property returned nothing (Q16), V1 where-by without `joinType` (Q17), queries never removed
+  from memory (Q14), requests refused after a clock step (A11), a start-up hang (S1), start-up log errors (O1)
+* **Changes to note**: idle queries are removed after their ttl (5 minutes by default); `fuse-core`'s self-contained jar
+  is `fuse-core-<version>-all.jar`; `/swagger` is Swagger UI 5 over OpenAPI 3.1; the image is Temurin JDK 11 on Ubuntu
+
+## 0.9.1: bug fixes (November 2026)
 [Release](https://github.com/YANG-DB/yang-db/releases/tag/v0.9.1) · [notes](https://github.com/YANG-DB/yang-db/blob/v0.9.1/docs/releases/v0.9.1.md). Same OpenSearch (2.19.7); replace the engine, no reindex.
 * Every open known issue fixed, each with a test: count filters with two conditions, relationship-property and
   enum-range queries, a state leak between queries, the id generator, load failures reported as HTTP 400, single-index
@@ -38,13 +51,9 @@ OpenSearch 1.3; fixes go to the `release/0.8.x` branch.
 * CI: the full build and the Docker end-to-end suite run on every pull request
 
 ## Next (planned)
-* **Point in Time per cursor**: every search of a query, on every page, reads one snapshot of the index (PIT with
-  `search_after`, instead of a scroll per search). Works on 2.19 and carries over to OpenSearch 3.x unchanged
-  ([plan](https://github.com/YANG-DB/yang-db/blob/main/docs/revival/OPENSEARCH_MIGRATION.md#10-next-consistent-query-snapshots-with-point-in-time-planned))
 * **Phase 6**: OpenSearch 3.x on JDK 21 ([roadmap](https://github.com/YANG-DB/yang-db/blob/main/docs/revival/ROADMAP.md))
-* **Phase 7, speed and efficiency**: the [[Benchmark]] is done (7.1); next, fewer and smaller requests to OpenSearch (only the
-  needed fields, `msearch` per step, concurrent `OR` branches, statistics-based planning)
-  ([roadmap](https://github.com/YANG-DB/yang-db/blob/main/docs/revival/ROADMAP.md#phase-7--speed-and-efficiency))
+* **Loading large files** in one request (L5), and the remaining V1 gaps (Q18–Q20)
+* **More engine speed**: a second profiling round (ROADMAP 7.12); Cypher `RETURN` that selects (7.11)
 
 How the engine works inside: [the architecture tutorial](https://github.com/YANG-DB/yang-db/blob/main/docs/tutorial/architecture/README.md).
 

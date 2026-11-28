@@ -24,6 +24,9 @@ Measured 2026-11-24 on an Apple M3, with each version on a fresh cluster.
   that return everything grow with their result (Q9: 2.5 s for 29,640 relationships). A few queries make many more
   requests at scale 10 (Q9: 78 → 636 operations): that's what the next Phase 7 items target.
 
+**0.10.0 against 0.9.1** (2026-11-28, scale 10): OpenSearch operations 3,543 → 1,374 (−61%), sum of p50 latencies
+8,339 → 7,316 ms (−12%), the same rows ([release notes](https://github.com/YANG-DB/yang-db/blob/v0.10.0/docs/releases/v0.10.0.md#performance)).
+
 **In CI:** every pull request runs the benchmark on the tutorial data and fails if a query does more than 10% more
 OpenSearch work than the [baseline](https://github.com/YANG-DB/yang-db/blob/main/docker/bench/baseline.json).
 

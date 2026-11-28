@@ -5,7 +5,7 @@ YANG-DB is a graph query engine. It adds an ontology-driven property-graph layer
 [OpenSearch](https://opensearch.org/) indices and executes graph queries as TinkerPop traversals.
 
 > **Status (November 2026):** the project is revived and runs on **OpenSearch 2.19.7**. The latest release is
-> **[0.9.1](https://github.com/YANG-DB/yang-db/releases/tag/v0.9.1)** (bug fixes on 0.9.0). The full build is green (1,249 tests with the
+> **[0.10.0](https://github.com/YANG-DB/yang-db/releases/tag/v0.10.0)** (faster, consistent cursors, the V1 spec). The full build is green (1,249 tests with the
 > integration suites running), and every documented tutorial and playground query passes end to end on Docker, on
 > every pull request. See [[Revival 2026|Revival-2026]] for what changed, and the
 > [roadmap](https://github.com/YANG-DB/yang-db/blob/main/docs/revival/ROADMAP.md) and
@@ -14,14 +14,15 @@ YANG-DB is a graph query engine. It adds an ontology-driven property-graph layer
 ## Releases
 | Release | OpenSearch | Branch | |
 |---|---|---|---|
-| [**0.9.1**](https://github.com/YANG-DB/yang-db/releases/tag/v0.9.1) (latest) | 2.19.7 | `release/0.9.x` | bug fixes on 0.9.0 |
+| [**0.10.0**](https://github.com/YANG-DB/yang-db/releases/tag/v0.10.0) (latest) | 2.19.7 | `release/0.10.x` | −61% OpenSearch work, −12% latency vs 0.9.1; opt-in PIT cursors; V1 spec |
+| [0.9.1](https://github.com/YANG-DB/yang-db/releases/tag/v0.9.1) | 2.19.7 | `release/0.9.x` | bug fixes on 0.9.0 |
 | [0.9.0](https://github.com/YANG-DB/yang-db/releases/tag/v0.9.0) | 2.19.7 | `release/0.9.x` | connects over REST (HTTP, port 9200) |
 | [0.8.0](https://github.com/YANG-DB/yang-db/releases/tag/v0.8.0) | 1.3.0 | `release/0.8.x` | last release on OpenSearch 1.3; connects over the transport port 9300 |
 
 Each release has a ready-built distribution attached (`yangdb-<version>-distribution.tar.gz`, with a SHA-256 file).
 From 0.9.1 on, each release is also a Docker image, `ghcr.io/yang-db/yang.db:<version>` (amd64 and arm64; `latest`
 is the latest release). Run it next to OpenSearch without building anything:
-`cd docker && YANGDB_IMAGE=ghcr.io/yang-db/yang.db YANGDB_TAG=0.9.1 docker compose -f docker-compose-os.yml up -d`.
+`cd docker && YANGDB_IMAGE=ghcr.io/yang-db/yang.db YANGDB_TAG=0.10.0 docker compose -f docker-compose-os.yml up -d`.
 To move from 0.8 to 0.9, follow *Upgrading from 0.8.x* in the
 [0.9.0 release notes](https://github.com/YANG-DB/yang-db/blob/main/docs/releases/v0.9.0.md). That in-place upgrade
 (OpenSearch 1.3 → 2.19 on the same data) was rehearsed with the tutorial data: every query returned the same results.
